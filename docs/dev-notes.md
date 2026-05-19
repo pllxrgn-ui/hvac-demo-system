@@ -490,3 +490,41 @@
 - Open `/hvac-demo-system/demo/redline-auto-works-a4n72` on mobile and scroll into the lower estimate pathway.
 - Open `/hvac-demo-system/demo/harborpoint-clinic-m2d64` on desktop and confirm the hero has enough weight without fake medical claims.
 - Re-run the desktop/mobile visual audit and confirm there is no horizontal overflow or broken image output.
+
+## 2026-05-19 - Sales Showroom Upgrade
+
+### Completed
+- Added an owner-fit selector so sales calls can start from the owner's pain instead of browsing every demo.
+- Added readiness and owner-info-needed labels to demo cards.
+- Added reusable showroom data for owner fit, readiness next steps, and production checklist items.
+- Added a production checklist section to keep future demo batches consistent, public-safe, and visually QA'd.
+
+### Files Changed
+- `src/data/showroom.ts`
+- `src/features/showroom/ShowroomPage.tsx`
+- `docs/dev-notes.md`
+
+### How to Test
+- Run `npm run build`.
+- Open `/hvac-demo-system/` on desktop and mobile.
+- Confirm the owner-fit cards link to the correct demo routes.
+- Use the niche filters and confirm demo cards still align and show readiness plus owner-info-needed details.
+
+## 2026-05-19 - Final Mobile Hero And Route QA Pass
+
+### Completed
+- Reordered the residential comfort and veterinary hero sections on mobile so the headline, value copy, and CTAs appear before the decorative image panel.
+- Reduced those mobile hero image panels from oversized first-viewport blocks while preserving the desktop split layout.
+- Re-ran desktop and mobile route QA across the showroom and all nine demo pages.
+- Confirmed the final audit had no horizontal overflow, broken images, console errors, mojibake, missing `noindex`, or offscreen text flags.
+
+### Files Changed
+- `src/features/demo-pages/niches/hvac/HvacDemoPage.tsx`
+- `src/features/demo-pages/niches/veterinary/VeterinaryDemoPage.tsx`
+- `docs/dev-notes.md`
+
+### How to Test
+- Run `npm run build`.
+- Open `/hvac-demo-system/demo/summit-comfort-k4p82` on mobile and confirm the headline appears in the first viewport.
+- Open `/hvac-demo-system/demo/pawswell-veterinary-c7p18` on mobile and confirm the care CTA appears before the photo panel.
+- Open `/hvac-demo-system/` and confirm the showroom still links to all demo routes.

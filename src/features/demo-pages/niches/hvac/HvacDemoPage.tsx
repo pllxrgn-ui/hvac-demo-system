@@ -145,7 +145,7 @@ function ResidentialComfort({ business, template, heroVisualUrl }: HvacDemoPageP
         <div className="relative mx-auto flex max-w-7xl flex-col gap-10">
           <SimpleHeader business={business} label="Residential comfort demo" icon={<Home className="size-5" />} />
           <div id="top" className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-            <div className="gsap-hero-visual relative min-h-[610px] overflow-hidden rounded-[2rem] bg-[#d8cbb8]">
+            <div className="gsap-hero-visual relative order-2 min-h-[360px] overflow-hidden rounded-[2rem] bg-[#d8cbb8] lg:order-1 lg:min-h-[610px]">
               <img src={heroVisualUrl} alt="Residential HVAC service" className="gsap-hero-photo absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#24322d]/66 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 rounded-[1.5rem] bg-[#fffaf2]/94 p-5 shadow-xl">
@@ -157,7 +157,7 @@ function ResidentialComfort({ business, template, heroVisualUrl }: HvacDemoPageP
                 </div>
               </div>
             </div>
-            <div className="flex flex-col gap-7">
+            <div className="order-1 flex flex-col gap-7 lg:order-2">
               <Badge className="bg-[#e7efe9] text-[#2f7d6d]">
                 <SunMedium className="size-4" /> {template.heroLabel}
               </Badge>

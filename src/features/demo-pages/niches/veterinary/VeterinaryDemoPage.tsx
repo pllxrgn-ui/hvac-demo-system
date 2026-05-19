@@ -69,7 +69,7 @@ export function VeterinaryDemoPage({ business, template }: VeterinaryDemoPagePro
           </header>
 
           <div id="top" className="grid gap-10 py-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:py-14">
-            <div className="gsap-hero-visual relative min-h-[580px] overflow-hidden rounded-[2rem] bg-[#eadfd8]">
+            <div className="gsap-hero-visual relative order-2 min-h-[360px] overflow-hidden rounded-[2rem] bg-[#eadfd8] lg:order-1 lg:min-h-[580px]">
               <img
                 src={heroVisualUrl}
                 alt="Veterinary care appointment"
@@ -89,7 +89,7 @@ export function VeterinaryDemoPage({ business, template }: VeterinaryDemoPagePro
               </div>
             </div>
 
-            <div className="flex flex-col gap-7">
+            <div className="order-1 flex flex-col gap-7 lg:order-2">
               <div className="gsap-hero-item flex w-fit items-center gap-2 rounded-full bg-[#eef4e8] px-4 py-2 text-sm font-black text-[#436348]">
                 <HeartPulse className="size-4" />
                 {template.heroLabel}

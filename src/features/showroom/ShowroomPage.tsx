@@ -2,12 +2,15 @@ import { useMemo, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
+  ClipboardCheck,
   ExternalLink,
   Filter,
+  ListChecks,
   MapPin,
   MonitorSmartphone,
   ShieldCheck,
   Sparkles,
+  Target,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,6 +18,8 @@ import { demoBusinesses } from "@/data/businesses";
 import type { DemoBusiness } from "@/data/businesses";
 import { demoTemplates } from "@/data/demoTemplates";
 import {
+  ownerFitGuides,
+  productionChecklist,
   publicSafetyRules,
   showroomMetrics,
   showroomStages,
@@ -36,6 +41,10 @@ function getFilteredBusinesses(activeFilter: ShowroomFilter) {
   }
 
   return demoBusinesses.filter((business) => demoTemplates[business.template].niche === activeFilter);
+}
+
+function getBusinessForTemplate(templateId: DemoBusiness["template"]) {
+  return demoBusinesses.find((business) => business.template === templateId) ?? demoBusinesses[0];
 }
 
 export function ShowroomPage() {
@@ -119,7 +128,7 @@ export function ShowroomPage() {
                   <div className="border border-white/12 p-4">
                     <p className="text-xs font-black uppercase text-white/50">Owner talk track</p>
                     <p className="mt-2 text-sm leading-6 text-white/78">
-                      “This is a working preview. If you like the direction, we customize it, launch it, maintain it, and keep improving it monthly.”
+                      "This is a working preview. If you like the direction, we customize it, launch it, maintain it, and keep improving it monthly."
                     </p>
                   </div>
                 </div>
@@ -154,6 +163,52 @@ export function ShowroomPage() {
                 <p className="mt-3 text-sm leading-6 text-[#657069]">{stage.body}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-[#ded5c7] bg-[#f4efe6] px-5 py-14 md:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
+          <div>
+            <p className="flex w-fit items-center gap-2 text-sm font-black uppercase text-[#f05a28]">
+              <Target className="size-4" />
+              Best demo to show
+            </p>
+            <h2 className="mt-3 max-w-xl text-4xl font-black leading-tight md:text-5xl">
+              Match the preview to the owner's pain first.
+            </h2>
+            <p className="mt-4 max-w-xl text-lg leading-8 text-[#657069]">
+              The point is not to show every template. Pick the one that makes the owner say, "that is exactly the problem."
+            </p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {ownerFitGuides.map((guide) => {
+              const business = getBusinessForTemplate(guide.template);
+              const template = demoTemplates[guide.template];
+
+              return (
+                <a
+                  key={guide.label}
+                  href={demoUrl(business.slug)}
+                  className="group grid min-h-64 border border-[#ded5c7] bg-white p-5 transition hover:-translate-y-1 hover:border-[#17201c] hover:shadow-xl"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-black uppercase" style={{ color: template.accent }}>
+                        {template.niche}
+                      </p>
+                      <h3 className="mt-2 text-2xl font-black">{guide.label}</h3>
+                    </div>
+                    <ExternalLink className="size-5 text-[#9a8f7f] transition group-hover:text-[#17201c]" />
+                  </div>
+                  <div className="mt-5 grid gap-4">
+                    <InfoRow label="Owner signal" value={guide.ownerSignal} />
+                    <InfoRow label="Show when" value={guide.showWhen} />
+                    <InfoRow label="Open demo" value={business.name} />
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -194,6 +249,36 @@ export function ShowroomPage() {
         </div>
       </section>
 
+      <section className="border-y border-[#ded5c7] bg-[#fffaf2] px-5 py-16 md:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+          <div>
+            <p className="flex w-fit items-center gap-2 text-sm font-black uppercase text-[#f05a28]">
+              <ListChecks className="size-4" />
+              Production checklist
+            </p>
+            <h2 className="mt-3 max-w-xl text-4xl font-black leading-tight md:text-5xl">
+              Use the same gate before every owner link.
+            </h2>
+            <p className="mt-4 max-w-xl text-lg leading-8 text-[#657069]">
+              This keeps fast demo production from turning into clone pages, fake claims, or broken mobile previews.
+            </p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {productionChecklist.map((item, index) => (
+              <div key={item.label} className="border border-[#ded5c7] bg-white p-5">
+                <div className="flex items-center gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center bg-[#17201c] text-sm font-black text-white">
+                    0{index + 1}
+                  </span>
+                  <h3 className="text-xl font-black">{item.label}</h3>
+                </div>
+                <p className="mt-4 text-sm leading-6 text-[#657069]">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-[#17201c] px-5 py-16 text-white md:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
           <div>
@@ -221,7 +306,7 @@ function DemoShowroomCard({ business }: { business: DemoBusiness }) {
   const salesNote = templateSalesNotes[business.template];
 
   return (
-    <Card className="group flex h-full overflow-hidden rounded-none border-[#d8cbb8] bg-white transition duration-200 hover:-translate-y-1 hover:border-[#17201c] hover:shadow-xl">
+    <Card className="group flex h-full flex-col overflow-hidden rounded-none border-[#d8cbb8] bg-white transition duration-200 hover:-translate-y-1 hover:border-[#17201c] hover:shadow-xl">
       <div className="h-2" style={{ backgroundColor: template.accent }} />
       <CardHeader className="flex-1 gap-5">
         <div className="flex items-start justify-between gap-4">
@@ -233,8 +318,8 @@ function DemoShowroomCard({ business }: { business: DemoBusiness }) {
               {business.city}, {business.region}
             </CardDescription>
           </div>
-          <span className="rounded-full border border-[#ded5c7] px-3 py-1 text-xs font-black text-[#657069]">
-            Demo
+          <span className="shrink-0 whitespace-nowrap rounded-full border border-[#ded5c7] px-3 py-1 text-xs font-black text-[#657069]">
+            {salesNote.readiness}
           </span>
         </div>
 
@@ -245,6 +330,14 @@ function DemoShowroomCard({ business }: { business: DemoBusiness }) {
         </div>
 
         <div className="mt-auto flex flex-col gap-5">
+          <div className="grid gap-2 border border-[#eee4d6] bg-[#fffaf2] p-3">
+            <p className="flex items-center gap-2 text-xs font-black uppercase text-[#f05a28]">
+              <ClipboardCheck className="size-4" />
+              Owner info needed
+            </p>
+            <p className="text-sm leading-6 text-[#657069]">{salesNote.nextStep}</p>
+          </div>
+
           <div className="flex flex-wrap gap-2">
             {template.quickActions.map((action) => (
               <span key={action} className="rounded-full bg-[#f6f2ea] px-3 py-1 text-xs font-black text-[#657069]">
