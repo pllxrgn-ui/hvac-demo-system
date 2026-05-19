@@ -28,6 +28,7 @@ const clinicNotes = [
   "Insurance, providers, and hours stay marked Needs Verification.",
   "Appointment routing stays calm, readable, and accessible.",
 ];
+const clinicHeroStats = ["No medical claims", "Insurance marked TBD", "Safe appointment path"];
 
 export function HealthcareDemoPage({ business, template }: HealthcareDemoPageProps) {
   const animationScopeRef = useHvacDemoAnimations();
@@ -74,8 +75,10 @@ export function HealthcareDemoPage({ business, template }: HealthcareDemoPagePro
         </div>
       </section>
 
-      <section id="top" className="relative overflow-hidden bg-[#f4fbfa] px-5 py-10 md:px-8">
-        <DoodlePattern variant="healthcare" className="text-[#0f766e]" />
+      <section id="top" className="relative overflow-hidden bg-[#e8f5f2] px-5 py-10 md:px-8">
+        <div className="absolute inset-y-0 right-0 hidden w-[44%] bg-[#0d3b35] lg:block" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(15,118,110,0.18),transparent_34%)]" />
+        <DoodlePattern variant="healthcare" className="text-[#0f766e] opacity-35" />
         <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div className="flex flex-col gap-7 py-6 lg:py-12">
             <div className="gsap-hero-item flex w-fit items-center gap-2 rounded-md border border-[#c3ded9] bg-white px-4 py-2 text-sm font-black text-[#0f766e]">
@@ -87,6 +90,13 @@ export function HealthcareDemoPage({ business, template }: HealthcareDemoPagePro
                 {business.headline}
               </h1>
               <p className="max-w-2xl text-lg leading-8 text-[#5c7470]">{business.subheadline}</p>
+            </div>
+            <div className="gsap-hero-item grid gap-2 sm:grid-cols-3">
+              {clinicHeroStats.map((stat) => (
+                <div key={stat} className="rounded-md border border-[#c3ded9] bg-white/86 px-3 py-3 text-xs font-black uppercase text-[#0f766e]">
+                  {stat}
+                </div>
+              ))}
             </div>
             <div className="gsap-hero-item grid gap-3 sm:grid-cols-[auto_auto]">
               <Button size="lg" className="rounded-md bg-[#0f766e] px-7 hover:bg-[#115e59]">
@@ -100,7 +110,7 @@ export function HealthcareDemoPage({ business, template }: HealthcareDemoPagePro
             </div>
           </div>
 
-          <div className="gsap-hero-visual grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="gsap-hero-visual grid gap-4 rounded-[1.5rem] bg-[#0d3b35] p-4 shadow-2xl lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative min-h-[520px] overflow-hidden rounded-xl bg-[#d7ebe7]">
               <img
                 src={heroVisualUrl}
@@ -113,7 +123,7 @@ export function HealthcareDemoPage({ business, template }: HealthcareDemoPagePro
               </div>
             </div>
             <div className="grid content-center gap-3">
-              <div className="rounded-xl border border-[#c3ded9] bg-white p-5 shadow-sm">
+              <div className="rounded-xl border border-white/16 bg-white p-5 shadow-sm">
                 <p className="text-sm font-black uppercase text-[#0f766e]">Appointment router</p>
                 <div className="mt-4 grid gap-2">
                   {patientRoutes.map((route) => (
@@ -128,7 +138,7 @@ export function HealthcareDemoPage({ business, template }: HealthcareDemoPagePro
                   ))}
                 </div>
               </div>
-              <div className="rounded-xl bg-[#102a27] p-5 text-white">
+              <div className="rounded-xl border border-white/12 bg-white/10 p-5 text-white">
                 <p className="text-sm font-black uppercase text-[#99f6e4]">Intake reminder</p>
                 <p className="mt-2 text-sm leading-6 text-white/74">
                   Documents, insurance, and provider details remain placeholders until the clinic verifies them.

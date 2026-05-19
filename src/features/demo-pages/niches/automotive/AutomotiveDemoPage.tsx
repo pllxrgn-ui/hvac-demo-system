@@ -30,6 +30,7 @@ const serviceLanes = [
   { label: "Engine scan", note: "Check-engine diagnostics and drivability issues.", icon: Wrench },
   { label: "AC service", note: "Cooling performance, leaks, and cabin comfort.", icon: Car },
 ];
+const pathwaySignals = ["Symptom captured", "Inspection booked", "Estimate explained", "Approval ready"];
 
 export function AutomotiveDemoPage({ business, template }: AutomotiveDemoPageProps) {
   const animationScopeRef = useHvacDemoAnimations();
@@ -203,7 +204,7 @@ export function AutomotiveDemoPage({ business, template }: AutomotiveDemoPagePro
         </div>
       </section>
 
-      <section className="gsap-reveal bg-[#191614] px-5 py-20 text-white md:px-8">
+      <section className="gsap-reveal bg-[#191614] px-5 py-14 text-white md:px-8 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="flex flex-col justify-center gap-5">
             <p className="text-sm font-black uppercase text-[#fb923c]">{template.specialty.eyebrow}</p>
@@ -223,16 +224,23 @@ export function AutomotiveDemoPage({ business, template }: AutomotiveDemoPagePro
         </div>
       </section>
 
-      <section className="gsap-reveal bg-white px-5 py-20 md:px-8">
+      <section className="gsap-reveal bg-[#f4f1ed] px-5 py-12 md:px-8 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
+          <div className="rounded-none border-y border-[#d8c8bc] py-6 md:border-y-0 md:py-0">
             <p className="text-sm font-black uppercase text-[#c2410c]">Estimate pathway</p>
             <h2 className="mt-3 text-5xl font-black uppercase leading-none md:text-6xl">
               {template.processTitle}
             </h2>
             <p className="mt-5 text-lg leading-8 text-[#6f625b]">{template.processBody}</p>
+            <div className="mt-6 grid gap-2 sm:grid-cols-2">
+              {pathwaySignals.map((signal) => (
+                <div key={signal} className="border border-[#d8c8bc] bg-white px-3 py-3 text-sm font-black uppercase text-[#4f453f]">
+                  {signal}
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="gsap-stagger grid gap-0 border border-[#d8c8bc]">
+          <div className="gsap-stagger grid gap-0 border border-[#d8c8bc] bg-white shadow-sm">
             {template.processSteps.map((step, index) => (
               <div
                 key={step.title}
@@ -252,7 +260,7 @@ export function AutomotiveDemoPage({ business, template }: AutomotiveDemoPagePro
         </div>
       </section>
 
-      <section className="gsap-reveal px-5 py-20 md:px-8">
+      <section className="gsap-reveal px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 bg-[#c2410c] p-6 text-white md:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <p className="text-sm font-black uppercase text-[#ffedd5]">GEMFIELD CONSULTING sales offer</p>

@@ -49,12 +49,12 @@ export function useHvacDemoAnimations() {
       gsap.utils.toArray<HTMLElement>(".gsap-reveal").forEach((section) => {
         gsap.from(section, {
           autoAlpha: 0,
-          y: 34,
-          duration: 0.8,
+          y: 22,
+          duration: 0.55,
           ease: "power3.out",
           scrollTrigger: {
             trigger: section,
-            start: "top 82%",
+            start: "top 92%",
             once: true,
           },
         });
@@ -65,13 +65,13 @@ export function useHvacDemoAnimations() {
 
         gsap.from(cards, {
           autoAlpha: 0,
-          y: 26,
-          duration: 0.65,
+          y: 18,
+          duration: 0.48,
           stagger: 0.08,
           ease: "power2.out",
           scrollTrigger: {
             trigger: group,
-            start: "top 84%",
+            start: "top 92%",
             once: true,
           },
         });

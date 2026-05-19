@@ -470,3 +470,23 @@
 - Run `npm run build`.
 - Open `/hvac-demo-system/demo/bluepeak-mechanical-r8m41` and scroll the hero on desktop and mobile; confirm no vertical tear appears near the image/card boundary.
 - Open `/hvac-demo-system/demo/harborpoint-clinic-m2d64` and confirm the patient-routing heading wraps cleanly.
+
+## 2026-05-19 - Public Visual QA Polish Pass
+
+### Completed
+- Ran a public visual audit across the showroom and all nine demo routes at desktop and mobile sizes.
+- Tightened GSAP ScrollTrigger reveal timing so content is less likely to appear washed out during ordinary mobile scrolling.
+- Reworked the automotive estimate pathway section to reduce lower-page dead space and make mobile scroll states feel intentional.
+- Added stronger visual weight to the healthcare hero with a dark clinical panel, safer trust chips, and a more substantial appointment-routing composition.
+
+### Files Changed
+- `src/features/demo-pages/useHvacDemoAnimations.ts`
+- `src/features/demo-pages/niches/automotive/AutomotiveDemoPage.tsx`
+- `src/features/demo-pages/niches/healthcare/HealthcareDemoPage.tsx`
+- `docs/dev-notes.md`
+
+### How to Test
+- Run `npm run build`.
+- Open `/hvac-demo-system/demo/redline-auto-works-a4n72` on mobile and scroll into the lower estimate pathway.
+- Open `/hvac-demo-system/demo/harborpoint-clinic-m2d64` on desktop and confirm the hero has enough weight without fake medical claims.
+- Re-run the desktop/mobile visual audit and confirm there is no horizontal overflow or broken image output.
