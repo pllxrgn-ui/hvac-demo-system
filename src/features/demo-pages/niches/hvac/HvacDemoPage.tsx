@@ -185,19 +185,18 @@ function InstallationEstimate({ business, template, heroVisualUrl }: HvacDemoPag
   return (
     <div className="bg-[#eef3f8] text-[#111827]">
       <section className="relative overflow-hidden border-b border-[#c9d7e6] bg-[#101827] px-5 py-6 text-white md:px-8">
-        <div className="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
-          <img src={heroVisualUrl} alt="AC installation estimate" className="gsap-hero-photo h-full w-full object-cover opacity-55" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#101827] to-transparent" />
-        </div>
+        <img src={heroVisualUrl} alt="AC installation estimate" className="gsap-hero-photo absolute inset-0 h-full w-full object-cover opacity-30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#101827] via-[#101827]/95 to-[#101827]/78" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_34%,rgba(37,99,235,0.22),transparent_42%)]" />
         <DoodlePattern variant="hvac-install" className="text-[#60a5fa] opacity-60" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 lg:min-h-[720px] lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="relative mx-auto grid w-full max-w-7xl min-w-0 gap-10 lg:min-h-[720px] lg:grid-cols-[0.92fr_1.08fr]">
           <SimpleHeader business={business} label="Installation estimate demo" icon={<Snowflake className="size-5" />} className="lg:col-span-2" />
-          <div id="top" className="flex flex-col justify-center gap-7 pb-10 lg:pb-20">
+          <div id="top" className="flex min-w-0 flex-col justify-center gap-7 pb-10 lg:pb-20">
             <Badge className="border-[#60a5fa]/40 bg-[#2563eb]/18 text-[#bfdbfe]">
               <Gauge className="size-4" /> {template.heroLabel}
             </Badge>
             <div className="gsap-hero-item">
-              <h1 className="max-w-3xl text-5xl font-black leading-[0.96] md:text-7xl">{business.headline}</h1>
+              <h1 className="max-w-3xl text-[2.85rem] font-black leading-[0.96] min-[430px]:text-5xl md:text-7xl">{business.headline}</h1>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-white/74">{business.subheadline}</p>
             </div>
             <div className="gsap-hero-item flex flex-col gap-3 sm:flex-row">
@@ -205,8 +204,8 @@ function InstallationEstimate({ business, template, heroVisualUrl }: HvacDemoPag
               <Button size="lg" variant="outline" className="rounded-md border-white/25 bg-white/10 text-white hover:bg-white/15">Compare Options</Button>
             </div>
           </div>
-          <div className="gsap-hero-visual grid content-center">
-            <div className="rounded-xl border border-white/14 bg-white p-5 text-[#111827] shadow-2xl">
+          <div className="gsap-hero-visual grid min-w-0 content-center">
+            <div className="w-full overflow-hidden rounded-xl border border-white/14 bg-white p-5 text-[#111827] shadow-2xl">
               <p className="text-sm font-black uppercase text-[#2563eb]">Replacement estimate checklist</p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {installChecks.map((check) => (

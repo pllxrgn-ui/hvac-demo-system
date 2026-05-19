@@ -453,3 +453,20 @@
 - Open `http://127.0.0.1:5173/hvac-demo-system/`.
 - Scroll to the demo library and confirm the first row of cards has matching card bottoms and CTA button positions.
 - Check mobile for horizontal overflow or clipped text.
+
+## 2026-05-19 - Hero Tear And Clinic Heading Fix
+
+### Completed
+- Removed the hard right-half image split from the AC installation hero so GSAP scroll motion cannot reveal a vertical seam.
+- Added width and `min-w-0` guards to the installation hero grid, text column, and checklist card.
+- Reworded and resized the healthcare patient-routing heading so it wraps intentionally instead of breaking around a hyphenated phrase.
+
+### Files Changed
+- `src/features/demo-pages/niches/hvac/HvacDemoPage.tsx`
+- `src/features/demo-pages/niches/healthcare/HealthcareDemoPage.tsx`
+- `docs/dev-notes.md`
+
+### How to Test
+- Run `npm run build`.
+- Open `/hvac-demo-system/demo/bluepeak-mechanical-r8m41` and scroll the hero on desktop and mobile; confirm no vertical tear appears near the image/card boundary.
+- Open `/hvac-demo-system/demo/harborpoint-clinic-m2d64` and confirm the patient-routing heading wraps cleanly.

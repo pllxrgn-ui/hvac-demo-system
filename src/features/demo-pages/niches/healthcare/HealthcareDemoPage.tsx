@@ -238,8 +238,8 @@ function PatientRoutingLedger() {
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.75fr_1.25fr]">
         <div>
           <p className="text-sm font-black uppercase text-[#99f6e4]">Patient routing ledger</p>
-          <h2 className="mt-3 text-4xl font-semibold leading-tight md:text-6xl">
-            Intake categories before medical-service copy.
+          <h2 className="mt-3 max-w-[13ch] text-4xl font-semibold leading-tight md:text-5xl xl:text-6xl">
+            Intake categories before care details.
           </h2>
         </div>
         <div className="gsap-stagger overflow-hidden rounded-lg border border-white/12">
